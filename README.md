@@ -1,9 +1,22 @@
 # FindMyCampus
 A university Lost & Found application, built as a real React/Vite project. Arabic RTL interface, responsive design, 23 fictional reports, real item photos (phone photos from Wikimedia Commons, see Photo credits) and detailed campus locations (building, floor, room).
 
+**Live site:** https://findmycampus-iota.vercel.app
+
+## Features
+- Search bar with a built-in category dropdown (home page and Browse page).
+- Browse filters: status, campus location, date and sort order.
+- Report lost or found items with a photo and the building, floor and room.
+- Smart matching between lost and found reports.
+- My Reports: edit, delete and mark an item as returned.
+- When an item is marked as returned, the owner records who received it: name, Saudi mobile number and receipt date. Only the report owner sees these details.
+- The "contact the reporter" message changes with the item status (lost, found or returned).
+
 ## Quick start
-Install Node.js 20.19+ or 22.12+ (a current LTS is recommended). Extract the ZIP, open the findmycampus folder in VS Code, then open Terminal:
+Install Node.js 20.19+ or 22.12+ (a current LTS is recommended). Clone the repository, open the folder in VS Code, then open Terminal:
 ```bash
+git clone https://github.com/Abdullah-Aljadani/FindMyCampus.git
+cd FindMyCampus
 npm install
 npm run dev
 ```
@@ -17,14 +30,15 @@ Do not open index.html directly: Vite compiles JSX and serves the application.
 
 ## Structure
 - index.html: HTML document, metadata, root element.
+- vercel.json: sends every path to index.html so deep links work on Vercel.
 - src/main.jsx: mounts React and configures BrowserRouter.
 - src/App.jsx: routes, reports state, notifications and layout.
 - src/components/: reusable navigation, footer, cards, search, stats, dialogs, toast.
-- src/pages/: Home, Browse, Report (also Edit), Details, MyReports, About, NotFound.
+- src/pages/: Home, Browse, Report (also Edit), Details, MyReports (also the returned-item form), About, NotFound.
 - src/hooks/useReports.js: fetches seed reports, reads and writes LocalStorage.
 - src/utils/items.js: categories, buildings with their floors and rooms, place labels, status, statistics, filters and sort.
 - src/utils/itemMatching.js: transparent weighted similarity.
-- src/utils/validation.js: validates form and compresses uploaded photos.
+- src/utils/validation.js: validates the report form and the returned-item form, normalizes Saudi mobile numbers and compresses uploaded photos.
 - src/styles/: global, components, pages and responsive CSS.
 - public/data/items.json: 23 fictional seed reports.
 - public/images/: real item photos (JPEG, 900px wide), credited below.
@@ -37,6 +51,9 @@ HTML defines the document and mount point. React generates semantic HTML using J
 App loads useReports once. The hook reads LocalStorage; when the storage key is missing, it fetches public/data/items.json and saves it. App passes the array and save function to each page. A form builds a report, validates it, then saves a new array. React state updates and the dashboard, directory and statistics rerender. The edit and delete operations create new arrays with map and filter. The save function first writes the full array, then updates state; if storage fails it reports an error instead of pretending success. Uploaded images use FileReader, Image and canvas to resize/compress before being stored as a data URL.
 User identity is the fixed local demonstration ID. There is no account login, server database or real email delivery service. The contact button opens the user's mail or phone application. Demo contacts are fictional. No data is shared between different browsers/devices. Clear the key findmycampus-reports-ar-v3 in browser developer tools to reset demo data.
 
+## Returned items
+Pressing "تمت الاستعادة" in My Reports opens a form for the receiver's name, mobile number and receipt date. The number is typed after a fixed +966 prefix. It is accepted as 05XXXXXXXX, 5XXXXXXXX, +9665XXXXXXXX or 009665XXXXXXXX (Arabic digits also work) and stored as +9665XXXXXXXX. The data is saved on the report as `returnedTo: { name, phone, date }`. It appears under the report in My Reports and in a box on the item page, only for the report owner. Older returned reports get an "إضافة المستلم" button, and the details can be edited later from "بيانات المستلم". Like every other report, this data stays in the browser where it was entered.
+
 ## Campus locations
 Each report stores the building in `location` plus an optional `floor` and `spot`. Buildings are configured in src/utils/items.js:
 - كلية الحاسبات وتقنية المعلومات, كلية الهندسة, كلية العلوم: الدور الأرضي (rooms L0-1 to L0-20), الدور الأول (H1-1 to H1-20), الدور الثاني (H2-1 to H2-20). Each floor also offers الممرات and المصلى.
@@ -48,16 +65,23 @@ Floor and spot are optional in the report form. Filters and matching use the bui
 Compare opposite report types, excluding returned candidates and the current report. Add 30 points for the same category, 20 for the same location, 25 for a common title word, 15 for a shared description keyword longer than 3 characters, and 10 for dates within seven days. Sort descending and display up to four candidates scoring at least 45. The score is a heuristic, not AI or proof of ownership.
 
 ## Demonstration
-1. Home: explain live statistics and category links.
+1. Home: explain live statistics, then pick a category in the search bar and press بحث.
 2. Browse: search سماعات, choose موجود and المكتبة المركزية. Then search L0-7 to find a report by room code.
 3. Open سماعات لاسلكية, show potential matches and contact dialog.
 4. Create a lost or found item with a small image, valid date and email.
 5. Refresh to demonstrate persistence.
-6. My reports: edit it, mark it returned and delete it after confirmation.
+6. My reports: edit it, mark it returned (enter the receiver's name and a mobile number such as 0551234567) and show the receiver details on the item page, then delete it after confirmation.
 7. Resize for mobile and show the Help page.
 
 ## Deployment
-The production output is dist/. A static host should serve index.html for unknown paths so React Router can resolve deep links. The configuration assumes deployment at the domain root. LocalStorage does not provide authentication, access control or shared multi-user data; a production deployment would need a backend, database, accounts, private contact handling and secure image storage.
+The site is hosted on Vercel and connected to this GitHub repository:
+- Every push to `main` builds and publishes the live site automatically.
+- Every other branch and every Pull Request gets its own preview link, which Vercel posts on the Pull Request.
+- A ✓ or ✗ next to a commit on GitHub shows whether the build passed.
+
+Team workflow: run `npm test` and `npm run build` before pushing. For larger changes, work on a branch, open a Pull Request, check the preview link, then merge into `main`.
+
+The production output is dist/. vercel.json sends unknown paths to index.html so React Router can resolve deep links. The configuration assumes deployment at the domain root. LocalStorage does not provide authentication, access control or shared multi-user data; a production deployment would need a backend, database, accounts, private contact handling and secure image storage.
 
 ## Photo credits
 Item photos are real, everyday photographs of objects (no people) taken with mobile phones, from Wikimedia Commons, resized to 900px wide. Each is used under the license shown; photos under CC BY-SA remain under that license.
