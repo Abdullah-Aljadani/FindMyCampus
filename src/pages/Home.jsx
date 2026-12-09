@@ -1,27 +1,13 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import {
-  ArrowRight,
-  Search,
-  Plus,
-  ShieldCheck,
-  MapPin,
-  HandHeart,
-  Headphones,
-  Backpack,
-  KeyRound,
-  BookOpen,
-  Shirt,
-  Watch,
-  LayoutGrid
-} from 'lucide-react';
+import { ArrowRight, Search, Plus, ShieldCheck, MapPin, HandHeart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { ItemGrid } from '../components/ItemCard';
 import { SearchBar, Stats } from '../components/UI';
-import { statistics, categories, asset } from '../utils/items';
-const icons = [Headphones, Watch, BookOpen, Backpack, KeyRound, Shirt, LayoutGrid];
+import { statistics, asset } from '../utils/items';
 export default function Home({ items }) {
   const [q, setQ] = useState('');
+  const [category, setCategory] = useState('');
   const navigate = useNavigate();
   const recent = items
     .filter(i => i.status !== 'Returned')
@@ -44,7 +30,15 @@ export default function Home({ items }) {
             <SearchBar
               value={q}
               onChange={setQ}
-              onSubmit={() => navigate('/browse?q=' + encodeURIComponent(q))}
+              category={category}
+              onCategoryChange={setCategory}
+              onSubmit={() => {
+                const params = new URLSearchParams();
+                if (q.trim()) params.set('q', q.trim());
+                if (category) params.set('category', category);
+                const query = params.toString();
+                navigate('/browse' + (query ? '?' + query : ''));
+              }}
             />
             <div className="actions">
               <Link className="button primary" to="/report?type=Lost">
@@ -101,46 +95,26 @@ export default function Home({ items }) {
         </div>
         <ItemGrid items={recent} />
       </section>
-      <section className="category-section">
+      <section className="steps-section">
         <div className="wrap section">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">اعثر عليها بسرعة</span>
-              <h2>تصفح حسب التصنيف</h2>
-            </div>
-          </div>
-          <div className="category-grid">
-            {categories.map((c, n) => {
-              const Icon = icons[n];
-              return (
-                <Link key={c} to={'/browse?category=' + encodeURIComponent(c)}>
+          <span className="eyebrow">خطوات بسيطة</span>
+          <h2>كيف تعمل المنصة؟</h2>
+          <div className="steps">
+            {[
+              [Plus, 'إضافة بلاغ', 'أضف صورة وموقعًا ووصفًا.'],
+              [Search, 'اكتشف المطابقات', 'تصفح البلاغات أو استعرض الاقتراحات الذكية.'],
+              [HandHeart, 'استعد غرضك', 'تواصل مع المبلّغ ورتب استلام الغرض بأمان.']
+            ].map(([Icon, title, desc], i) => (
+              <article key={title}>
+                <span className="step-icon">
                   <Icon />
-                  <strong>{c}</strong>
-                  <small>{items.filter(i => i.category === c).length} بلاغ</small>
-                </Link>
-              );
-            })}
+                </span>
+                <small>الخطوة 0{i + 1}</small>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </article>
+            ))}
           </div>
-        </div>
-      </section>
-      <section className="wrap section">
-        <span className="eyebrow">خطوات بسيطة</span>
-        <h2>كيف تعمل المنصة؟</h2>
-        <div className="steps">
-          {[
-            [Plus, 'إضافة بلاغ', 'أضف صورة وموقعًا ووصفًا.'],
-            [Search, 'اكتشف المطابقات', 'تصفح البلاغات أو استعرض الاقتراحات الذكية.'],
-            [HandHeart, 'استعد غرضك', 'تواصل مع المبلّغ ورتب استلام الغرض بأمان.']
-          ].map(([Icon, title, desc], i) => (
-            <article key={title}>
-              <span className="step-icon">
-                <Icon />
-              </span>
-              <small>الخطوة 0{i + 1}</small>
-              <h3>{title}</h3>
-              <p>{desc}</p>
-            </article>
-          ))}
         </div>
       </section>
       <section className="wrap section">

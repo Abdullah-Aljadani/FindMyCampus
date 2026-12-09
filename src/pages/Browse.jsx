@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal } from 'lucide-react';
 import { ItemGrid } from '../components/ItemCard';
 import { SearchBar } from '../components/UI';
-import { categories, locations, filterItems, statusLabel } from '../utils/items';
+import { locations, filterItems, statusLabel } from '../utils/items';
 const defaults = { q: '', status: '', category: '', location: '', date: '', sort: 'newest' };
 export default function Browse({ items }) {
   const [params] = useSearchParams();
@@ -18,20 +18,19 @@ export default function Browse({ items }) {
       <span className="eyebrow">استكشف دليل المفقودات</span>
       <h1>تصفح المفقودات</h1>
       <p className="muted">ابحث في البلاغات الجامعية واستعد أغراضك.</p>
-      <SearchBar value={filters.q} onChange={v => change('q', v)} />
+      <SearchBar
+        value={filters.q}
+        onChange={v => change('q', v)}
+        category={filters.category}
+        onCategoryChange={v => change('category', v)}
+      />
       <div className="browse-layout">
         <aside className="filter-panel">
-          <div className="section-heading">
-            <h3>
-              <SlidersHorizontal size={18} /> خيارات التصفية
-            </h3>
-            <button className="text-button" onClick={() => setFilters(defaults)}>
-              مسح التصفية
-            </button>
-          </div>
+          <h3>
+            <SlidersHorizontal size={18} /> خيارات التصفية
+          </h3>
           {[
             ['status', 'الحالة', ['Lost', 'Found', 'Returned']],
-            ['category', 'التصنيف', categories],
             ['location', 'الموقع الجامعي', locations]
           ].map(([key, label, values]) => (
             <label key={key}>
@@ -54,6 +53,9 @@ export default function Browse({ items }) {
               onChange={e => change('date', e.target.value)}
             />
           </label>
+          <button className="button outline clear-filters" onClick={() => setFilters(defaults)}>
+            مسح التصفية
+          </button>
         </aside>
         <div>
           <div className="results-header">

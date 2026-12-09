@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Search, X, CheckCircle2 } from 'lucide-react';
 import { motion } from 'framer-motion';
-export function SearchBar({ value, onChange, onSubmit }) {
+import { categories } from '../utils/items';
+export function SearchBar({ value, onChange, onSubmit, category, onCategoryChange }) {
   return (
     <form
       className="search-bar"
@@ -17,6 +18,21 @@ export function SearchBar({ value, onChange, onSubmit }) {
         value={value}
         onChange={e => onChange(e.target.value)}
       />
+      {onCategoryChange && (
+        <select
+          className="search-category"
+          aria-label="التصنيف"
+          value={category}
+          onChange={e => onCategoryChange(e.target.value)}
+        >
+          <option value="">كل التصنيفات</option>
+          {categories.map(c => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+      )}
       <button className="button primary" type="submit">
         بحث
       </button>

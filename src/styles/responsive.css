@@ -8,9 +8,6 @@
   .item-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .category-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
   .browse-layout .item-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -70,9 +67,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
-  .category-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
   .steps {
     grid-template-columns: 1fr;
   }
@@ -110,9 +104,6 @@
   .browse-layout .item-grid {
     grid-template-columns: 1fr;
   }
-  .category-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .hero-art {
     height: 255px;
   }
@@ -131,6 +122,11 @@
   }
   .search-bar .button {
     padding: 10px;
+  }
+  .search-bar .search-category {
+    max-width: 105px;
+    padding: 9px 6px;
+    font-size: 12px;
   }
   .form-panel {
     padding: 16px;
