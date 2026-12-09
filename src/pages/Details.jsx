@@ -118,7 +118,11 @@ export default function Details({ items }) {
       {contact && (
         <Modal title="التواصل مع المبلّغ" onClose={() => setContact(false)}>
           <p>
-            تواصل مع {item.reporterName} للتحقق من الغرض وترتيب استلامه في مكان آمن داخل الجامعة.
+            {item.status === 'Returned'
+              ? `تمت استعادة هذا الغرض وتسليمه لصاحبه. إذا كان لديك استفسار عنه، يمكنك التواصل مع ${item.reporterName}.`
+              : item.type === 'Lost'
+                ? `هل وجدت هذا الغرض؟ تواصل مع ${item.reporterName} لترتيب تسليمه في مكان آمن داخل الجامعة.`
+                : `هل هذا الغرض لك؟ تواصل مع ${item.reporterName} للتحقق من ملكيتك وترتيب استلامه في مكان آمن داخل الجامعة.`}
           </p>
           <p className="contact-value">{item.contact}</p>
           <a
