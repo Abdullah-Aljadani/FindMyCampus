@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {statistics,filterItems,spotsOf,floorsOf,placeLabel,locations} from '../src/utils/items.js';
 import {matchItems} from '../src/utils/itemMatching.js';
-import {validate} from '../src/utils/validation.js';
+import {validate,normalizeSaudiMobile,validateReturn} from '../src/utils/validation.js';
 const data=JSON.parse(readFileSync(new URL('../public/data/items.json',import.meta.url)));
 const byId=id=>data.find(i=>i.id===id);
 const CS='كلية الحاسبات وتقنية المعلومات';
@@ -38,4 +38,15 @@ test('place label',()=>{
   assert.equal(placeLabel(byId('demo-22')),CS+' · الدور الأرضي · المصلى');
   assert.equal(placeLabel(byId('demo-5')),'المكتبة المركزية · الدور الثاني');
   assert.equal(placeLabel(byId('demo-6')),'مواقف السيارات');
+});
+test('saudi mobile numbers are normalized to +9665XXXXXXXX',()=>{
+  for(const v of ['0551234567','551234567','+966551234567','00966551234567','+966 55 123 4567','٠٥٥١٢٣٤٥٦٧'])
+    assert.equal(normalizeSaudiMobile(v),'+966551234567',v);
+  for(const v of ['','0111234567','55123456','5512345678','+971551234567','abc'])
+    assert.equal(normalizeSaudiMobile(v),null,v);
+});
+test('return details require name, valid mobile and past date',()=>{
+  assert.deepEqual(validateReturn({name:'محمد',phone:'0551234567',date:'2026-01-01'}),{});
+  const errors=validateReturn({name:' ',phone:'123',date:'2099-01-01'});
+  assert.ok(errors.name&&errors.phone&&errors.date);
 });

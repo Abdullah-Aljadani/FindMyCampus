@@ -457,3 +457,68 @@ textarea {
   margin-top: 12px;
   color: var(--muted);
 }
+.return-form > p {
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.phone-input {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #cdd8e6;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+}
+.phone-input:focus-within {
+  border-color: var(--blue);
+}
+.phone-prefix {
+  display: grid;
+  place-items: center;
+  padding: 0 12px;
+  background: #f0f4f8;
+  border-inline-end: 1px solid #cdd8e6;
+  color: var(--navy);
+  font-weight: 700;
+}
+.phone-input input {
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  letter-spacing: 0.5px;
+}
+.returned-to {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--green);
+}
+.returned-to a,
+.returned-box a {
+  color: var(--blue);
+  font-weight: 700;
+}
+.returned-box {
+  display: grid;
+  gap: 6px;
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid #bfe3d3;
+  border-radius: 12px;
+  background: #eefaf4;
+  font-size: 14px;
+}
+.returned-box > strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--green);
+}
+.returned-box small {
+  color: var(--muted);
+  font-size: 12px;
+}

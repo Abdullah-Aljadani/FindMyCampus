@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, MapPin, CalendarDays, Mail, User, Sparkles } from 'lucide-react';
+import { ArrowLeft, MapPin, CalendarDays, Mail, User, UserCheck, Sparkles } from 'lucide-react';
 import { ItemImage, StatusBadge, ItemGrid } from '../components/ItemCard';
 import { Modal } from '../components/UI';
 import { localUser, innerPlace } from '../utils/items';
@@ -53,6 +53,24 @@ export default function Details({ items }) {
               </span>
             </p>
           </div>
+          {item.userId === localUser && item.returnedTo && (
+            <div className="returned-box">
+              <strong>
+                <UserCheck size={18} /> تم تسليم الغرض
+              </strong>
+              <span>
+                المستلم: <b>{item.returnedTo.name}</b>
+              </span>
+              <span>
+                الجوال:{' '}
+                <a href={'tel:' + item.returnedTo.phone} dir="ltr">
+                  {item.returnedTo.phone}
+                </a>
+              </span>
+              <span>تاريخ الاستلام: {item.returnedTo.date}</span>
+              <small>تظهر هذه البيانات لصاحب البلاغ فقط.</small>
+            </div>
+          )}
           <div className="actions">
             <button className="button primary" onClick={() => setContact(true)}>
               <Mail size={18} /> التواصل مع المبلّغ

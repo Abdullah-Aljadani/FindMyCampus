@@ -26,6 +26,27 @@ export function validate(item) {
     errors.contact = 'أدخل بريدًا إلكترونيًا أو رقم هاتف صحيحًا.';
   return errors;
 }
+// Accepts 05XXXXXXXX, 5XXXXXXXX, +9665XXXXXXXX or 009665XXXXXXXX (Arabic digits too)
+// and returns the number as +9665XXXXXXXX, or null when it is not a Saudi mobile number.
+export function normalizeSaudiMobile(value) {
+  let digits = String(value || '')
+    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .replace(/[\s()-]/g, '')
+    .replace(/^(\+|00)/, '');
+  if (digits.startsWith('966')) digits = digits.slice(3);
+  if (digits.startsWith('0')) digits = digits.slice(1);
+  return /^5\d{8}$/.test(digits) ? '+966' + digits : null;
+}
+export function validateReturn({ name, phone, date }) {
+  const errors = {};
+  if (!String(name || '').trim()) errors.name = 'اكتب اسم الشخص الذي استلم الغرض.';
+  if (!String(phone || '').trim()) errors.phone = 'هذا الحقل مطلوب.';
+  else if (!normalizeSaudiMobile(phone))
+    errors.phone = 'أدخل رقم جوال سعودي صحيح يبدأ بـ 5 (مثل 5XXXXXXXX).';
+  if (!date || !Number.isFinite(Date.parse(date)) || date > today())
+    errors.date = 'اختر تاريخًا صحيحًا لا يتجاوز اليوم.';
+  return errors;
+}
 export function readImage(file) {
   return new Promise((resolve, reject) => {
     if (!file || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type))
