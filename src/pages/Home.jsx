@@ -95,6 +95,18 @@ export default function Home({ items }) {
         </div>
         <ItemGrid items={recent} />
       </section>
+      <section className="wrap section">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">أخبار سعيدة</span>
+            <h2>أغراض تمت استعادتها</h2>
+          </div>
+          <Link to="/browse?status=Returned" className="text-link">
+            عرض الكل <ArrowRight size={18} />
+          </Link>
+        </div>
+        <ItemGrid items={items.filter(i => i.status === 'Returned').slice(0, 4)} />
+      </section>
       <section className="steps-section">
         <div className="wrap section">
           <span className="eyebrow">خطوات بسيطة</span>
@@ -116,18 +128,6 @@ export default function Home({ items }) {
             ))}
           </div>
         </div>
-      </section>
-      <section className="wrap section">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">أخبار سعيدة</span>
-            <h2>أغراض تمت استعادتها</h2>
-          </div>
-          <Link to="/browse?status=Returned" className="text-link">
-            عرض الكل <ArrowRight size={18} />
-          </Link>
-        </div>
-        <ItemGrid items={items.filter(i => i.status === 'Returned').slice(0, 4)} />
       </section>
       <section className="wrap section">
         <div className="cta">
